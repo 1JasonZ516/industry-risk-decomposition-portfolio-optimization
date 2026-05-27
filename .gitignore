@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# LaTeX / Overleaf auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.ilg
+*.ind
+*.idx
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.backup
+*.bak
+*.tmp
+*.temp
+*.autosave
+
+# PowerPoint temporary files
+~$*.ppt
+~$*.pptx
+*.pptx.tmp
+
+# Caches and intermediate outputs
+.cache/
+cache/
+tmp/
+temp/
+intermediate/
+outputs_intermediate/
+large_intermediate_outputs/
+
+# Raw third-party data files are intentionally not redistributed
+data/10_Industry_Portfolios.csv
+data/F-F_Research_Data_Factors.csv
+
+# Editor and OS backup files
+*~
+.#*
+*.swp
+*.swo
+.vscode/
+.idea/

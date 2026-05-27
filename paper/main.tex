@@ -1,0 +1,522 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+% Page layout
+% ============================================================
+\usepackage[
+    a4paper,
+    top=1in,
+    bottom=1in,
+    left=1.05in,
+    right=1.05in,
+    headheight=24.1pt,
+    headsep=16pt
+]{geometry}
+
+% ============================================================
+% Font and math
+% IMPORTANT:
+% Do NOT load amssymb or amsfonts together with newtxmath,
+% otherwise Overleaf may report "\Bbbk already defined".
+% ============================================================
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath}
+
+% ============================================================
+% Core packages
+% ============================================================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+
+% ============================================================
+% Graphics path
+% ============================================================
+\graphicspath{{figures/}}
+
+% ============================================================
+% Colors
+% ============================================================
+\definecolor{DeepNavy}{HTML}{1F2A37}
+\definecolor{SlateBlue}{HTML}{3E5F7D}
+\definecolor{Teal}{HTML}{0B7F75}
+\definecolor{WarmBrown}{HTML}{B65A35}
+\definecolor{SoftGray}{HTML}{6B7280}
+\definecolor{LightRule}{HTML}{D6DEE8}
+
+% ============================================================
+% Hyperref setup
+% ============================================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=SlateBlue,
+    citecolor=SlateBlue,
+    urlcolor=Teal,
+    pdfauthor={Tianle Zi, Yushuo Wang, Minghao Zhang},
+    pdftitle={Principal Component Risk Decomposition and Portfolio Optimization Based on 10 Industry Return Matrices}
+}
+
+% ============================================================
+% Spacing
+% ============================================================
+\setstretch{1.16}
+\setlength{\parindent}{1.6em}
+\setlength{\parskip}{0.22em}
+
+% Float spacing
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Float placement tuning
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+
+\raggedbottom
+
+% ============================================================
+% Section style
+% ============================================================
+\titleformat{\section}
+  {\Large\bfseries\color{DeepNavy}}
+  {\thesection}
+  {0.8em}
+  {}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{DeepNavy}}
+  {\thesubsection}
+  {0.8em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{DeepNavy}}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+\titlespacing*{\section}{0pt}{1.5em}{0.7em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.45em}
+\titlespacing*{\subsubsection}{0pt}{0.9em}{0.35em}
+
+% ============================================================
+% Caption style
+% ============================================================
+\captionsetup{
+    font=small,
+    labelfont={bf,color=DeepNavy},
+    textfont=small,
+    labelsep=period,
+    justification=justified,
+    singlelinecheck=false,
+    skip=6pt
+}
+
+% ============================================================
+% Header and footer
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{SoftGray}Industry Risk Decomposition and Portfolio Optimization}
+\rhead{\small\color{SoftGray}Linear Algebra Project}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{LightRule}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================
+% Lists
+% ============================================================
+\setlist[itemize]{
+    leftmargin=2.0em,
+    itemsep=0.12em,
+    topsep=0.2em
+}
+
+% ============================================================
+% Useful commands
+% ============================================================
+\newcommand{\matR}{R}
+\newcommand{\covmat}{\Sigma}
+\newcommand{\MktRF}{\mathrm{Mkt\text{-}RF}}
+\newcommand{\RF}{\mathrm{RF}}
+
+% ============================================================
+% Document starts
+% ============================================================
+\begin{document}
+
+% ============================================================
+% Title page
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+
+    {\Large\color{SoftGray}Linear Algebra Course Project\par}
+
+    \vspace{1.0cm}
+
+    {\Huge\bfseries\color{DeepNavy}
+    Principal Component Risk Decomposition\\[0.2em]
+    and Portfolio Optimization\\[0.2em]
+    Based on 10 Industry Return Matrices
+    \par}
+
+    \vspace{0.8cm}
+
+    {\large\color{SlateBlue}
+    A matrix-based analysis of industry return structure, common risk factors,\\
+    and covariance-driven portfolio construction
+    \par}
+
+    \vspace{1.2cm}
+
+    \rule{0.72\linewidth}{0.6pt}
+
+    \vspace{1.2cm}
+
+    \begin{tabular}{rl}
+        \textbf{Authors:} & Tianle Zi, Yushuo Wang, Minghao Zhang \\
+        \textbf{Institution:} & Glasgow College, UESTC \\
+        \textbf{Project Topic:} & PCA, covariance matrix, and portfolio optimization \\
+        \textbf{Date:} & \today \\
+    \end{tabular}
+
+    \vfill
+
+    {\small\color{SoftGray}
+    This report studies 10 industry portfolios using linear algebra tools including\\
+    covariance matrices, eigenvalue decomposition, and quadratic-form optimization.
+    \par}
+\end{titlepage}
+
+\pagenumbering{roman}
+
+% ============================================================
+% Abstract
+% ============================================================
+\begin{abstract}
+\noindent
+This project examines the risk structure and portfolio construction of 10 industry portfolios using monthly return data from the Kenneth French Data Library. We first analyze the correlation structure of the return matrix and apply principal component analysis (PCA) to decompose common sources of risk. The first principal component (PC1) explains 60.73\% of the total variance, and the first three principal components together explain 88.24\%, indicating a strong low-dimensional common risk structure. Moreover, the correlation between PC1 and the market factor \(\MktRF\) reaches 0.9466, suggesting that PC1 behaves like a market-wide factor.
+
+Using the covariance matrix, we construct an equal-weight benchmark, a minimum-variance portfolio, a rolling-window minimum-variance strategy, and a maximum-Sharpe portfolio. In the full sample, the minimum-variance portfolio reduces monthly volatility from 4.52\% to 3.51\%, a reduction of 22.29\%. In the out-of-sample test, volatility is reduced from 2.97\% to 2.65\%, corresponding to a 10.62\% reduction. In the rolling-window setting, average monthly volatility decreases from 5.02\% to 3.96\%, a reduction of 21.06\%. The minimum-variance allocation is concentrated in defensive industries such as Utilities, Non-Durables, and Health. By contrast, the maximum-Sharpe portfolio improves return efficiency but is highly concentrated in High Technology and Utilities.
+
+Overall, the project shows how linear algebra tools such as covariance matrices, eigenvalue decomposition, and matrix-based optimization can be combined with financial portfolio theory to interpret common risk and construct risk-controlled portfolios.
+\end{abstract}
+
+\newpage
+\tableofcontents
+\newpage
+
+\pagenumbering{arabic}
+
+% ============================================================
+% 1. Introduction
+% ============================================================
+\section{Introduction}
+
+Portfolio construction is a central problem in quantitative finance, where investors seek to balance return and risk under limited information. A natural mathematical representation of this problem uses the return matrix, the covariance matrix, and optimization over portfolio weights. These objects fit directly into a linear algebra framework and provide a concrete application of eigenvalue decomposition, matrix factorization, and quadratic forms.
+
+Figure~\ref{fig:framework} summarizes the overall workflow of the project.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.76\linewidth]{figure_1_framework.png}
+    \caption{Overall framework of the project. The workflow starts from industry return data and factor data, then proceeds through data preparation, risk structure analysis, portfolio modeling, performance evaluation, and key findings.}
+    \label{fig:framework}
+\end{figure}
+
+Modern portfolio theory, initiated by Markowitz, formalizes portfolio risk by the quadratic form \(w^{T}\covmat w\), where \(w\) is the portfolio weight vector and \(\covmat\) is the covariance matrix of asset returns \citep{markowitz1952}. At the same time, principal component analysis provides a powerful way to interpret the structure of \(\covmat\) by identifying the dominant directions of common variation \citep{jolliffe2002}. In financial markets, such dominant components are often closely related to broad market risk factors.
+
+In this project, monthly returns of 10 industry portfolios from the Kenneth French Data Library are used to study two related questions \citep{frenchdata}. First, what common risk structure is embedded in the industry return matrix? Second, how can the covariance matrix be used to construct portfolios with stronger risk-control properties? To answer these questions, this report combines descriptive analysis, PCA-based risk decomposition, minimum-variance portfolio construction, maximum-Sharpe portfolio construction, and robustness checks based on out-of-sample and rolling-window evaluation.
+
+The project has three main contributions. First, it shows that the industry return matrix has a strong low-dimensional structure, with PC1 capturing most of the common variation. Second, it demonstrates that a covariance-based minimum-variance portfolio can materially reduce volatility both in-sample and out-of-sample. Third, it illustrates the trade-off between risk reduction and return efficiency by comparing the minimum-variance and maximum-Sharpe portfolios.
+
+% ============================================================
+% 2. Data
+% ============================================================
+\section{Data}
+
+\subsection{Data Source}
+
+The main return data come from the \emph{10 Industry Portfolios} in the Kenneth French Data Library \citep{frenchdata}. These portfolios represent broad industry groups and provide monthly return observations. Fama--French factor data, especially the market excess return \(\MktRF\) and the risk-free rate \(\RF\), are also used to interpret principal components and compute RF-corrected performance measures.
+
+The sample period covers January 2016 to December 2025, giving 120 monthly observations for each industry portfolio. The 10 industries are:
+\[
+\text{NoDur, Durbl, Manuf, Enrgy, HiTec, Telcm, Shops, Hlth, Utils, Other}.
+\]
+
+\subsection{Data Preparation}
+
+The raw files are cleaned, formatted, and aligned by date. Monthly returns are converted to decimal form and organized into a return matrix
+\[
+\matR \in \mathbb{R}^{T \times n},
+\]
+where \(T=120\) is the number of months and \(n=10\) is the number of industries.
+
+For out-of-sample testing, the data are split into:
+\begin{itemize}
+    \item training period: 2016.01--2023.12;
+    \item testing period: 2024.01--2025.12.
+\end{itemize}
+
+% ============================================================
+% 3. Methodology
+% ============================================================
+\section{Methodology}
+
+\subsection{Return Matrix and Covariance Matrix}
+
+Let \(r_t \in \mathbb{R}^{10}\) denote the monthly return vector at time \(t\). Stacking all observations yields the return matrix \(\matR\). The sample covariance matrix is
+\[
+\covmat
+=
+\frac{1}{T-1}
+(\matR-\bar{\matR})^{T}
+(\matR-\bar{\matR}),
+\]
+where \(\bar{\matR}\) is the matrix whose rows are equal to the vector of sample means.
+
+The covariance matrix is central to both risk decomposition and portfolio optimization. In linear algebra terms, it is a symmetric positive semidefinite matrix, which allows eigenvalue decomposition and quadratic-form optimization.
+
+\subsection{Principal Component Risk Decomposition}
+
+To understand the common risk structure, principal component analysis is performed on \(\covmat\). Since \(\covmat\) is symmetric, it can be diagonalized as
+\[
+\covmat = Q\Lambda Q^{T},
+\]
+where \(Q\) contains the eigenvectors and \(\Lambda\) is the diagonal matrix of eigenvalues. The explained variance ratio of each principal component is obtained by dividing its eigenvalue by the sum of all eigenvalues.
+
+This decomposition shows how much of the total variance is captured by a small number of orthogonal directions. If the first few principal components explain most of the variance, the return system has a strong low-dimensional common structure.
+
+\subsection{Minimum-Variance Portfolio}
+
+Given the covariance matrix \(\covmat\), the minimum-variance portfolio is defined by
+\[
+\min_{w} \quad w^{T}\covmat w
+\]
+subject to
+\[
+\sum_{i=1}^{10} w_i = 1,
+\qquad
+w_i \ge 0.
+\]
+
+The first constraint ensures that the portfolio is fully invested, while the second prohibits short selling. This portfolio minimizes total variance under long-only weights.
+
+For comparison, the equal-weight benchmark is defined as
+\[
+w_{\mathrm{EW}}
+=
+\left(
+\frac{1}{10},\frac{1}{10},\dots,\frac{1}{10}
+\right)^T.
+\]
+
+\subsection{Maximum-Sharpe Portfolio}
+
+To study the risk-return trade-off, a maximum-Sharpe portfolio is also constructed. Its objective is to maximize
+\[
+\max_{w}
+\quad
+\frac{\mu^{T}w-r_f}{\sqrt{w^{T}\covmat w}},
+\]
+subject to
+\[
+\sum_{i=1}^{10} w_i = 1,
+\qquad
+w_i \ge 0,
+\]
+where \(\mu\) is the expected return vector and \(r_f\) is the risk-free rate.
+
+This portfolio emphasizes return efficiency rather than pure risk minimization, providing a useful contrast with the minimum-variance solution.
+
+\subsection{Out-of-Sample and Rolling-Window Evaluation}
+
+To avoid relying only on in-sample results, two robustness checks are performed.
+
+First, in the out-of-sample test, the minimum-variance weights are estimated using the training period from 2016 to 2023 and then applied to the test period from 2024 to 2025.
+
+Second, in the rolling-window test, a 36-month window is used to estimate the covariance matrix repeatedly over time. The resulting rolling-window minimum-variance strategy generates a dynamic sequence of portfolio returns and allows its rolling volatility to be compared with that of the equal-weight benchmark.
+
+% ============================================================
+% 4. Results
+% ============================================================
+\section{Results}
+
+\subsection{Correlation Structure and PCA Results}
+
+Figure~\ref{fig:corr} shows the correlation structure among the 10 industry portfolios. Most pairwise correlations are positive, indicating that the industries are not independent and are jointly affected by common market conditions.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.66\linewidth]{figure_2_correlation_heatmap.png}
+    \caption{Correlation heatmap of monthly returns for the 10 industry portfolios. Most industries exhibit positive pairwise correlations, supporting the existence of common risk components.}
+    \label{fig:corr}
+\end{figure}
+
+Figure~\ref{fig:pca} reports the explained variance ratios of the principal components. PC1 alone explains 60.73\% of total variance. The first two components explain 79.93\%, and the first three explain 88.24\%. Thus, a large fraction of total variation is captured by a small number of orthogonal directions.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.82\linewidth]{figure_3_pca_explained_variance.png}
+    \caption{Explained variance of the principal components. PC1 explains 60.73\% of total variance, and the first three principal components together explain 88.24\%, indicating a strong low-dimensional common risk structure.}
+    \label{fig:pca}
+\end{figure}
+
+This result suggests that industry returns are driven by a relatively small number of common factors rather than by purely idiosyncratic shocks.
+
+\subsection{PC1 as a Market-Wide Risk Component}
+
+To interpret the economic meaning of PC1, its score is compared with the market factor \(\MktRF\). Figure~\ref{fig:pc1mkt} shows both the time-series relation and the scatter relation. The correlation between PC1 and \(\MktRF\) is 0.9466, indicating a very strong positive relationship.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.86\linewidth]{figure_11_pc1_market_factor.png}
+    \caption{Relationship between PC1 and the market factor \(\MktRF\). The high correlation of 0.9466 suggests that the first principal component behaves like a market-wide common risk factor.}
+    \label{fig:pc1mkt}
+\end{figure}
+
+Therefore, PC1 can be interpreted as the dominant market-like component underlying the 10 industry portfolios.
+
+\subsection{Minimum-Variance Risk Reduction}
+
+Figure~\ref{fig:insample} compares the equal-weight portfolio and the minimum-variance portfolio in the full sample. Monthly volatility decreases from 4.52\% to 3.51\%, corresponding to a 22.29\% reduction.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.78\linewidth]{figure_5_risk_comparison.png}
+    \caption{In-sample monthly risk comparison between the equal-weight portfolio and the minimum-variance portfolio. The minimum-variance portfolio reduces volatility from 4.52\% to 3.51\%, a reduction of 22.29\%.}
+    \label{fig:insample}
+\end{figure}
+
+Figure~\ref{fig:minweights} shows the composition of the minimum-variance portfolio. The largest weights are assigned to Utilities (28.52\%), Non-Durables (24.82\%), Health (21.97\%), and Telecommunications (12.15\%). This allocation confirms that the minimum-variance solution favors defensive sectors.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.72\linewidth]{figure_6_min_variance_weights.png}
+    \caption{Weights of the minimum-variance portfolio. The allocation is concentrated in defensive industries such as Utilities, Non-Durables, Health, and Telecommunications.}
+    \label{fig:minweights}
+\end{figure}
+
+\subsection{Robustness: Out-of-Sample and Rolling Window}
+
+To assess robustness, the model is first evaluated out-of-sample. Figure~\ref{fig:oos} shows that volatility is reduced from 2.97\% to 2.65\%, which corresponds to a 10.62\% decline. This indicates that the risk-control effect is not purely an in-sample artifact.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.68\linewidth]{figure_8_oos_risk_comparison.png}
+    \caption{Out-of-sample monthly risk comparison. Using weights estimated from 2016--2023 and applying them to 2024--2025 reduces monthly volatility from 2.97\% to 2.65\%, a reduction of 10.62\%.}
+    \label{fig:oos}
+\end{figure}
+
+RF-corrected performance measures for the equal-weight and minimum-variance portfolios are summarized in Figure~\ref{fig:rfsummary}. The minimum-variance portfolio consistently lowers volatility and drawdown, although the equal-weight portfolio preserves stronger return-related performance in some settings.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.92\linewidth]{figure_13_rf_corrected_performance_table.png}
+    \caption{RF-corrected performance comparison between equal weight and minimum variance. The minimum-variance portfolio improves risk control and drawdown behavior, while the benchmark sometimes preserves higher return-related performance.}
+    \label{fig:rfsummary}
+\end{figure}
+
+Figure~\ref{fig:rolling} provides a rolling-window perspective. The average monthly volatility of the equal-weight benchmark is 5.02\%, while the rolling minimum-variance strategy achieves 3.96\%, corresponding to an average reduction of 21.06\%. This confirms that risk reduction remains visible under dynamic re-estimation.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{figure_15_rolling_risk_comparison.png}
+    \caption{Rolling-window volatility comparison between the equal-weight portfolio and the rolling minimum-variance strategy. The rolling strategy lowers average monthly volatility from 5.02\% to 3.96\%, a reduction of 21.06\%.}
+    \label{fig:rolling}
+\end{figure}
+
+\subsection{Risk-Return Trade-Off and Efficient Frontier}
+
+Finally, Figure~\ref{fig:frontier} shows the efficient frontier together with the three key portfolios: equal weight, minimum variance, and maximum Sharpe. The minimum-variance portfolio occupies the lowest-risk region, whereas the maximum-Sharpe portfolio lies in a region with stronger return efficiency.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.84\linewidth]{figure_17_efficient_frontier.png}
+    \caption{Efficient frontier and key portfolio choices. The minimum-variance portfolio attains the lowest risk, while the maximum-Sharpe portfolio provides a stronger risk-return trade-off. Gray points denote individual industry portfolios.}
+    \label{fig:frontier}
+\end{figure}
+
+The full-sample summary for the three benchmark portfolios is as follows:
+\begin{itemize}
+    \item Equal Weight: annualized return 13.70\%, annualized volatility 15.66\%;
+    \item Minimum Variance: annualized return 10.29\%, annualized volatility 12.17\%;
+    \item Maximum Sharpe: annualized return 19.44\%, annualized volatility 16.25\%.
+\end{itemize}
+
+The maximum-Sharpe portfolio has an RF-corrected Sharpe ratio of 1.0684 and a final cumulative wealth of 6.0438, but this improvement comes with higher concentration and larger drawdown.
+
+Figure~\ref{fig:maxweights} shows the corresponding allocation. The maximum-Sharpe portfolio assigns 74.86\% to High Technology and 25.14\% to Utilities, with all other industries receiving zero weight. This produces a much more concentrated and less diversified portfolio than the minimum-variance solution.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.76\linewidth]{figure_18_max_sharpe_weights.png}
+    \caption{Maximum-Sharpe portfolio allocation. The portfolio is highly concentrated, assigning 74.86\% to High Technology and 25.14\% to Utilities.}
+    \label{fig:maxweights}
+\end{figure}
+
+% ============================================================
+% 5. Discussion
+% ============================================================
+\section{Discussion}
+
+The results show that the covariance matrix provides a common foundation for both risk interpretation and portfolio construction. PCA reveals that the industry return system is dominated by a market-like common component, while the same covariance structure supports the construction of a minimum-variance portfolio that materially lowers risk.
+
+A key insight is that risk reduction is associated with a strong tilt toward defensive sectors. Utilities, Non-Durables, and Health receive the largest weights in the minimum-variance portfolio. This is consistent with the intuition that lower-volatility sectors can play a stabilizing role in long-only risk minimization.
+
+At the same time, the comparison with the maximum-Sharpe portfolio highlights a classical trade-off. The maximum-Sharpe solution improves return efficiency but becomes highly concentrated, especially in High Technology. Thus, a higher reward per unit of risk may come at the cost of reduced diversification and potentially greater fragility.
+
+% ============================================================
+% 6. Limitations
+% ============================================================
+\section{Limitations}
+
+This project has several limitations.
+
+First, the covariance matrix is estimated from historical data, so its stability may be limited. Structural changes in the market may reduce the reliability of historical estimates.
+
+Second, the minimum-variance and maximum-Sharpe portfolios are evaluated under a long-only framework without transaction costs. In practice, rebalancing costs and implementation frictions may affect performance, especially for the rolling-window strategy.
+
+Third, the expected return estimates used in the maximum-Sharpe problem are sample-based and therefore noisy. This contributes to the high concentration of the maximum-Sharpe portfolio.
+
+Fourth, the project uses only 10 industry portfolios rather than a larger asset universe. Although this scope is appropriate for a linear algebra course project, it limits the range of possible diversification effects.
+
+% ============================================================
+% 7. Conclusion
+% ============================================================
+\section{Conclusion}
+
+This report applies linear algebra methods to the analysis of industry portfolio returns and portfolio optimization. Using the 10 Industry Portfolios from the Kenneth French Data Library, the results show that industry returns exhibit a strong common risk structure. PCA reveals that PC1 alone explains 60.73\% of variance and is highly correlated with the market factor, with a correlation of 0.9466. This indicates that the first principal component behaves like a market-wide risk factor.
+
+Based on the covariance matrix, minimum-variance and maximum-Sharpe portfolios are constructed. The minimum-variance portfolio reduces risk substantially in-sample, out-of-sample, and in rolling-window evaluation, with volatility reductions of 22.29\%, 10.62\%, and 21.06\%, respectively. Its allocation concentrates in defensive sectors such as Utilities, Non-Durables, and Health. By contrast, the maximum-Sharpe portfolio offers stronger return efficiency but becomes highly concentrated in High Technology and Utilities.
+
+Overall, the project demonstrates that linear algebra tools---covariance matrices, eigenvalue decomposition, and quadratic optimization---provide an effective and interpretable framework for studying financial risk and portfolio construction.
+
+% ============================================================
+% References
+% ============================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
