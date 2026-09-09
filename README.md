@@ -4,7 +4,11 @@ This repository contains a completed Linear Algebra course project by Tianle Zi,
 
 The project uses monthly returns from 10 industry portfolios as a realistic matrix-data application. Its main focus is not financial prediction, but the use of linear algebra tools to describe dependence, decompose common variation, and formulate portfolio variance minimization as a quadratic optimization problem.
 
-Core methods include return matrix construction, covariance and correlation matrix estimation, eigendecomposition, principal component analysis (PCA), quadratic forms, and constrained minimum-variance optimization.
+Core methods include return matrix construction, covariance and correlation matrix estimation, eigendecomposition, principal component analysis (PCA), quadratic forms, and constrained minimum-variance optimization. The empirical study uses a real 10-industry return matrix and evaluates the minimum-variance construction both out of sample and through a rolling-window analysis.
+
+![Project framework: return-matrix preparation, PCA risk decomposition, portfolio modeling, and evaluation](figures_final/figure_1_framework.svg)
+
+*Project framework, from the 10-industry return matrix to PCA-based risk interpretation and covariance-based portfolio evaluation.*
 
 ## Research Questions
 
@@ -52,12 +56,17 @@ The project is built around matrix representations and spectral analysis:
 
 The maximum-Sharpe portfolio is included as an extension for comparison. The central linear algebra result is the PCA-based risk decomposition and the covariance-based minimum-variance optimization.
 
+![Rolling-window comparison of equal-weight and minimum-variance portfolio volatility](figures_final/figure_15_rolling_risk_comparison.svg)
+
+*Rolling evaluation of 12-month volatility; the figure summarizes the reported average comparison rather than a trading claim.*
+
 ## Repository Structure
 
 ```text
-github_release/
+.
 ├── README.md
 ├── LICENSE
+├── NOTICE.md
 ├── requirements.txt
 ├── .gitignore
 ├── data/
@@ -122,6 +131,6 @@ Institution: Glasgow College, UESTC
 
 ## License and Disclaimer
 
-Code in this repository is released under the MIT License. External data belong to their original source. The report, figures, and presentation are educational project materials.
+Software/code portions authored by the project team are released under the [MIT License](LICENSE). External datasets remain subject to their original source terms. The joint academic-project and external-data boundaries are summarized in [NOTICE.md](NOTICE.md).
 
 This is an educational Linear Algebra course project. It is not investment advice. The results are intended to demonstrate matrix methods and optimization, not to support trading or financial recommendations.
