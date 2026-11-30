@@ -1,29 +1,27 @@
-# Scripts
 
-These scripts reproduce the main Python numerical workflow used in the project.
+# Reproduction
 
-Recommended workflow order:
+From the repository root, install the Python dependencies and run the core analysis.
 
 ```bash
-python3 scripts/plot_basic_figures.py
-python3 scripts/plot_pca_figures.py
-python3 scripts/plot_min_variance.py
-python3 scripts/plot_out_of_sample.py
-python3 scripts/plot_pc1_market_factor.py
-python3 scripts/plot_performance_summary_rf.py
-python3 scripts/plot_rolling_min_variance.py
-python3 scripts/plot_max_sharpe_efficient_frontier.py
-python3 scripts/plot_final_core_figures.py
-python3 scripts/plot_final_7_revision.py
-python3 scripts/plot_framework_figure.py
+python -m pip install -r requirements.txt
+python scripts/reproduce.py --figures
 ```
 
-The workflow covers data visualization, covariance and PCA analysis, minimum-variance optimization, out-of-sample evaluation, rolling-window evaluation, and efficient-frontier analysis.
+The default run uses `data/industry_10_2016_2025_clean.csv` and writes `outputs/reproduction/summary.json`. With `--figures` it also regenerates figures 3, 5, 8, and 15 in the run directory. The command checks eleven values at the paper's displayed precision and verifies the full, held-out, and rolling sample counts. Use `--output-dir` for subsequent runs. The destination must be new and separate from the tracked research and source directories.
 
-The modeling scripts can be run using the cleaned dataset in `data/` where applicable and write derived summaries to `notes/` and figures to `figures/` or `figures_final/`, depending on the script. Some scripts were originally run in the course-project folder structure, so local paths may need adjustment before rerunning them on another machine.
+The rolling strategy uses a trailing 36-month estimation window. The archived plot displays 12-month rolling standard deviations. The two reported volatility levels are sample standard deviations of the complete realized return series on the rolling evaluation period.
 
-Raw Kenneth French source files are not included in this GitHub release. Reproducing the raw-data cleaning stage requires downloading the original 10 Industry Portfolios and Fama-French factor data separately from the Kenneth French Data Library.
+## Other figures and factor inputs
 
-The final curated figures included in this release are already stored in `figures_final/`. Running the scripts may overwrite generated outputs, so keep a separate copy if exact archived figures are needed.
+Each individual plot script uses paths relative to its location and writes to `outputs/<script-name>/`. These scripts retain the course-era figures and intermediate outputs by analysis. The core entry point calls the original numerical functions in `plot_final_7_revision.py`. Its default path uses the NumPy/SciPy calculations used for the archived results.
 
-Python was used for the main numerical computation and data-processing pipeline. MATLAB was used separately as a supporting tool for visualization and graphical presentation of the main results.
+The PC1–market factor comparison, RF-corrected performance summary, and maximum-Sharpe figures require a monthly Kenneth French factor CSV. Supply a locally obtained copy explicitly.
+
+```bash
+PORTFOLIO_FACTORS_CSV=/path/to/monthly_factors.csv python scripts/plot_pc1_market_factor.py
+PORTFOLIO_FACTORS_CSV=/path/to/monthly_factors.csv python scripts/plot_performance_summary_rf.py
+PORTFOLIO_FACTORS_CSV=/path/to/monthly_factors.csv python scripts/plot_final_7_revision.py
+```
+
+The expected input has a monthly section and the `Mkt-RF, SMB, HML, RF` header used by the original parser. `data/F-F_Research_Data_Factors.csv` is the default local path when the variable is unset. The original raw files and the MATLAB presentation workflow remain outside this portable run. See the [data notes](../data/README.md) for provenance and scope.

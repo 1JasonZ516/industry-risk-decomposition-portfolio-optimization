@@ -14,8 +14,9 @@ from matplotlib.lines import Line2D
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
-OUTPUT_DIR = BASE_DIR / "figures_final"
-OUTPUT_DIR.mkdir(exist_ok=True)
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
+OUTPUT_DIR = RUN_DIR / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 DPI = 300
 
 INK = "#172433"

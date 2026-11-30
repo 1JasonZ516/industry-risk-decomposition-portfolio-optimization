@@ -77,3 +77,6 @@ data/F-F_Research_Data_Factors.csv
 *.swo
 .vscode/
 .idea/
+
+# Local reproduction and plotting outputs
+/outputs/

@@ -19,10 +19,10 @@ from scipy.optimize import minimize
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
 INDUSTRY_FILE = BASE_DIR / "data" / "industry_10_2016_2025_clean.csv"
-FF3_FILE = BASE_DIR / "data" / "F-F_Research_Data_Factors.csv"
-OUTPUT_DIR = BASE_DIR / "figures_final"
-OUTPUT_DIR.mkdir(exist_ok=True)
+from reproduction_paths import factor_input
+OUTPUT_DIR = RUN_DIR / "figures"
 
 DPI = 300
 
@@ -86,9 +86,11 @@ plt.rcParams.update({
 plt.rcParams["svg.fonttype"] = "none"
 
 
-def save_figure(fig, stem):
-    png_path = OUTPUT_DIR / f"{stem}.png"
-    svg_path = OUTPUT_DIR / f"{stem}.svg"
+def save_figure(fig, stem, output_dir=None):
+    output_dir = OUTPUT_DIR if output_dir is None else output_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
+    png_path = output_dir / f"{stem}.png"
+    svg_path = output_dir / f"{stem}.svg"
     fig.savefig(png_path, dpi=DPI, bbox_inches="tight", facecolor="white")
     fig.savefig(svg_path, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -268,7 +270,7 @@ def compute_strategy_returns(returns):
     }
 
 
-def plot_pca_explained_variance(returns):
+def plot_pca_explained_variance(returns, *, output_dir=None):
     cov = returns.cov()
     eigvals, _ = np.linalg.eigh(cov)
     eigvals = eigvals[np.argsort(eigvals)[::-1]]
@@ -334,10 +336,10 @@ def plot_pca_explained_variance(returns):
     add_grid(ax, "y")
     ax.legend(handles=[bars, line], loc="upper right", bbox_to_anchor=(0.985, 0.73),
               handlelength=1.6, labelspacing=0.45)
-    save_figure(fig, "figure_3_pca_explained_variance")
+    save_figure(fig, "figure_3_pca_explained_variance", output_dir)
 
 
-def plot_in_sample_risk(metrics):
+def plot_in_sample_risk(metrics, *, output_dir=None):
     baseline = metrics["full_vol_equal"]
     optimized = metrics["full_vol_minvar"]
     reduction = (baseline - optimized) / baseline
@@ -377,10 +379,10 @@ def plot_in_sample_risk(metrics):
     add_grid(ax, "x")
     for spine in ["left", "right", "top"]:
         ax.spines[spine].set_visible(False)
-    save_figure(fig, "figure_5_risk_comparison")
+    save_figure(fig, "figure_5_risk_comparison", output_dir)
 
 
-def plot_oos_risk(metrics):
+def plot_oos_risk(metrics, *, output_dir=None):
     baseline = metrics["oos_equal"].std(ddof=1)
     optimized = metrics["oos_minvar"].std(ddof=1)
     reduction = (baseline - optimized) / baseline
@@ -426,10 +428,10 @@ def plot_oos_risk(metrics):
     add_grid(ax, "y")
     for spine in ["right", "top"]:
         ax.spines[spine].set_visible(False)
-    save_figure(fig, "figure_8_oos_risk_comparison")
+    save_figure(fig, "figure_8_oos_risk_comparison", output_dir)
 
 
-def plot_rolling_risk(metrics):
+def plot_rolling_risk(metrics, *, output_dir=None):
     equal = metrics["rolling_equal"]
     optimized = metrics["rolling_minvar"]
     avg_equal = equal.std(ddof=1)
@@ -469,7 +471,7 @@ def plot_rolling_risk(metrics):
     add_grid(ax, "y")
     ax.legend(loc="upper right", ncol=2, handlelength=2.2,
               bbox_to_anchor=(1.0, 1.02), borderaxespad=0.0)
-    save_figure(fig, "figure_15_rolling_risk_comparison")
+    save_figure(fig, "figure_15_rolling_risk_comparison", output_dir)
 
 
 def plot_efficient_frontier(returns, rf):
@@ -636,7 +638,7 @@ def plot_max_sharpe_weights(weights):
 
 def main():
     returns = read_returns()
-    ff3 = read_ff3_monthly_factors(FF3_FILE)
+    ff3 = read_ff3_monthly_factors(factor_input())
     rf = ff3.set_index("Date")["RF"].reindex(returns.index)
     if rf.isna().any():
         raise ValueError("RF series has missing values after date alignment.")

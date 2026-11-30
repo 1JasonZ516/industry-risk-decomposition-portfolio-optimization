@@ -38,15 +38,16 @@ from plot_style import (
 # 0. Settings
 # =========================
 BASE_DIR = Path(__file__).resolve().parents[1]
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
 
 INDUSTRY_FILE = BASE_DIR / "data" / "industry_10_2016_2025_clean.csv"
-FF3_FILE = BASE_DIR / "data" / "F-F_Research_Data_Factors.csv"
+from reproduction_paths import factor_input
 
-FIGURE_DIR = BASE_DIR / "figures"
-NOTES_DIR = BASE_DIR / "notes"
+FIGURE_DIR = RUN_DIR / "figures"
+NOTES_DIR = RUN_DIR / "notes"
 
-FIGURE_DIR.mkdir(exist_ok=True)
-NOTES_DIR.mkdir(exist_ok=True)
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+NOTES_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "figure.dpi": 140,
@@ -157,7 +158,7 @@ def read_ff3_monthly_factors(file_path):
     return ff
 
 
-ff3 = read_ff3_monthly_factors(FF3_FILE)
+ff3 = read_ff3_monthly_factors(factor_input())
 rf = ff3.set_index("Date")["RF"].reindex(returns.index)
 
 if rf.isna().any():

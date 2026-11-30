@@ -44,14 +44,15 @@ from plot_style import (
 # 0. Settings
 # =========================
 BASE_DIR = Path(__file__).resolve().parents[1]
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
 
 DATA_FILE = BASE_DIR / "data" / "industry_10_2016_2025_clean.csv"
 
-FIGURE_DIR = BASE_DIR / "figures"
-NOTES_DIR = BASE_DIR / "notes"
+FIGURE_DIR = RUN_DIR / "figures"
+NOTES_DIR = RUN_DIR / "notes"
 
-FIGURE_DIR.mkdir(exist_ok=True)
-NOTES_DIR.mkdir(exist_ok=True)
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)
+NOTES_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "figure.dpi": 140,

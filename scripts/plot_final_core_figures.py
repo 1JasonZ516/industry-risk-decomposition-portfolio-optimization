@@ -20,10 +20,11 @@ from scipy.optimize import minimize
 
 
 BASE_DIR = Path(__file__).resolve().parents[1]
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
 INDUSTRY_FILE = BASE_DIR / "data" / "industry_10_2016_2025_clean.csv"
-FF3_FILE = BASE_DIR / "data" / "F-F_Research_Data_Factors.csv"
-OUTPUT_DIR = BASE_DIR / "figures_final"
-OUTPUT_DIR.mkdir(exist_ok=True)
+from reproduction_paths import factor_input
+OUTPUT_DIR = RUN_DIR / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DPI = 300
 
@@ -635,7 +636,7 @@ def plot_max_sharpe_weights(weights):
 
 def main():
     returns = read_returns()
-    ff3 = read_ff3_monthly_factors(FF3_FILE)
+    ff3 = read_ff3_monthly_factors(factor_input())
     rf = ff3.set_index("Date")["RF"].reindex(returns.index)
     if rf.isna().any():
         raise ValueError("RF series has missing values after date alignment.")

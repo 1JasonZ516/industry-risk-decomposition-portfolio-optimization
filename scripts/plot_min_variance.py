@@ -36,10 +36,11 @@ from plot_style import (
 # 0. Settings
 # =========================
 BASE_DIR = Path(__file__).resolve().parents[1]
+RUN_DIR = BASE_DIR / "outputs" / Path(__file__).stem
 
 DATA_FILE = BASE_DIR / "data" / "industry_10_2016_2025_clean.csv"
-OUTPUT_DIR = BASE_DIR / "figures"
-OUTPUT_DIR.mkdir(exist_ok=True)
+OUTPUT_DIR = RUN_DIR / "figures"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
     "figure.dpi": 140,
