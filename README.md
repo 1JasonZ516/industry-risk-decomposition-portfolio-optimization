@@ -1,5 +1,7 @@
 # Industry Risk Decomposition and Portfolio Optimization
 
+[![Reproduce core results](https://github.com/1JasonZ516/industry-risk-decomposition-portfolio-optimization/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/1JasonZ516/industry-risk-decomposition-portfolio-optimization/actions/workflows/reproduce.yml)
+
 A Linear Algebra course project by Tianle Zi, Yushuo Wang, and Minghao Zhang at Glasgow College, UESTC. We use monthly returns from 10 industry portfolios to study common variation and solve a long-only minimum-variance problem. Held-out and rolling evaluations test how the estimated covariance performs beyond the fitting window.
 
 ## Key results
