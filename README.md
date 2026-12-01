@@ -14,11 +14,11 @@ A Linear Algebra course project by Tianle Zi, Yushuo Wang, and Minghao Zhang at 
 | Rolling-strategy monthly volatility (84 evaluation months) | 5.02% to 3.96%, 21.06% lower |
 | Maximum-Sharpe allocation, secondary comparison | HiTec 74.86%, Utils 25.14% |
 
-The PC1–market-factor correlation and maximum-Sharpe comparison use the archived Fama–French factor inputs. The portable reproduction command verifies the factor-independent PCA and volatility results from the supplied cleaned return matrix.
+The PC1–market-factor correlation and maximum-Sharpe comparison are archived results. Independent reproduction of these results requires the original Fama–French factor inputs. The portable reproduction command verifies the factor-independent PCA and volatility results from the supplied cleaned return matrix.
 
 ## Matrix methods
 
-The monthly return matrix defines a sample covariance and a correlation matrix. An eigendecomposition describes orthogonal directions of variation, and the normalized eigenvalues give the PCA explained variance. The project compares the first component with the Fama–French market factor.
+PCA is performed on the sample covariance matrix of monthly industry returns. Its eigenvectors give the principal directions, and the normalized eigenvalues give the explained variance. The project compares the first component with the Fama–French market factor.
 
 Portfolio variance is the quadratic form $w^T\Sigma w$. The minimum-variance fit constrains weights to be nonnegative and sum to one. The out-of-sample run fits on 2016–2023 and evaluates on Jan 2024–Dec 2025.
 
@@ -30,14 +30,16 @@ Portfolio variance is the quadratic form $w^T\Sigma w$. The minimum-variance fit
 
 *Minimum-variance weights use the preceding 36 monthly returns at each rebalance. The curves show trailing 12-month standard deviations of realized monthly returns. The horizontal lines report each strategy’s sample standard deviation across all 84 evaluation months.*
 
-[PCA explained variance](figures_final/figure_3_pca_explained_variance.svg) · [In-sample risk comparison](figures_final/figure_5_risk_comparison.svg) · [Out-of-sample risk comparison, Jan 2024–Dec 2025](figures_final/figure_8_oos_risk_comparison_dated.svg) · [Efficient frontier](figures_final/figure_17_efficient_frontier.svg)
+[PCA explained variance](figures_final/figure_3_pca_explained_variance.svg) · [In-sample risk comparison](figures_final/figure_5_risk_comparison.svg) · [Out-of-sample risk comparison, Jan 2024–Dec 2025](figures_final/figure_8_oos_risk_comparison_dated.svg) · [Minimum-variance frontier](figures_final/figure_17_minimum_variance_frontier.svg)
+
+*Figure 17 shows the minimum-variance frontier across target returns. The efficient branch starts at the global minimum-variance portfolio and extends toward higher expected returns.*
 
 ## Reproduce the core results
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements.txt -c constraints.txt
 python scripts/reproduce.py --figures
 ```
 
@@ -53,6 +55,7 @@ The course workflow used Python for the numerical pipeline and MATLAB for suppor
 ├── LICENSE
 ├── NOTICE.md
 ├── requirements.txt
+├── constraints.txt
 ├── .gitignore
 ├── data/
 ├── scripts/

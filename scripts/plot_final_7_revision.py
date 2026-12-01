@@ -543,7 +543,7 @@ def plot_efficient_frontier(returns, rf):
                                 "shrinkA": 3, "shrinkB": 4})
 
     legend_handles = [
-        Line2D([0], [0], color=NAVY, lw=2.2, label="Efficient frontier"),
+        Line2D([0], [0], color=NAVY, lw=2.2, label="Minimum-variance frontier"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor="#A8B0BA",
                markeredgecolor="white", markersize=6, label="Individual industries (gray, labeled)"),
         Line2D([0], [0], marker="o", color="none", markerfacecolor=BLUE,
@@ -556,7 +556,7 @@ def plot_efficient_frontier(returns, rf):
     ax.legend(handles=legend_handles, loc="upper left", bbox_to_anchor=(0.02, 0.98),
               handlelength=2.2, labelspacing=0.48)
 
-    ax.set_title("Efficient frontier and portfolio choices", pad=8)
+    ax.set_title("Minimum-variance frontier and portfolio choices", pad=8)
     ax.set_xlabel("Annualized volatility")
     ax.set_ylabel("Annualized return")
     pct_axis(ax, "x", decimals=0)

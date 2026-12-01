@@ -416,7 +416,7 @@ ax.plot(
     linewidth=2.0,
     alpha=0.9,
     color=METHOD_COLORS["Efficient Frontier"],
-    label="Efficient Frontier"
+    label="Minimum-variance frontier"
 )
 
 # Individual industries
@@ -522,7 +522,7 @@ for name, ret_series in special_portfolios.items():
         ha=special_align.get(name, "left")
     )
 
-ax.set_title("Efficient frontier and portfolio choices", pad=10)
+ax.set_title("Minimum-variance frontier and portfolio choices", pad=10)
 ax.set_xlabel("Annualized Volatility")
 ax.set_ylabel("Annualized Return")
 format_percent_axis(ax, axis="x", decimals=0)
