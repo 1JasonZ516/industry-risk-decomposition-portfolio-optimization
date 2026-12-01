@@ -11,24 +11,26 @@ A Linear Algebra course project by Tianle Zi, Yushuo Wang, and Minghao Zhang at 
 | Correlation between PC1 and `Mkt-RF` | 0.9466 |
 | In-sample volatility reduction | 4.52% to 3.51%, 22.29% lower |
 | Out-of-sample volatility reduction | 2.97% to 2.65%, 10.62% lower |
-| Rolling-window average volatility reduction | 5.02% to 3.96%, 21.06% lower |
+| Rolling-strategy monthly volatility (84 evaluation months) | 5.02% to 3.96%, 21.06% lower |
 | Maximum-Sharpe allocation, secondary comparison | HiTec 74.86%, Utils 25.14% |
 
-The maximum-Sharpe allocation is a secondary comparison using the monthly risk-free factor.
+The PC1–market-factor correlation and maximum-Sharpe comparison use the archived Fama–French factor inputs. The portable reproduction command verifies the factor-independent PCA and volatility results from the supplied cleaned return matrix.
 
 ## Matrix methods
 
 The monthly return matrix defines a sample covariance and a correlation matrix. An eigendecomposition describes orthogonal directions of variation, and the normalized eigenvalues give the PCA explained variance. The project compares the first component with the Fama–French market factor.
 
-Portfolio variance is the quadratic form $w^T\Sigma w$. The minimum-variance fit constrains weights to be nonnegative and sum to one. The out-of-sample run fits on 2016–2023 and evaluates on 2024–2025. The rolling strategy estimates covariance using the preceding 36 months at each rebalance. The rolling plot shows 12-month volatility estimates and levels computed over the full rolling evaluation series.
+Portfolio variance is the quadratic form $w^T\Sigma w$. The minimum-variance fit constrains weights to be nonnegative and sum to one. The out-of-sample run fits on 2016–2023 and evaluates on Jan 2024–Dec 2025.
 
 ![Project framework: return-matrix preparation, PCA risk decomposition, portfolio modeling, and evaluation](figures_final/figure_1_framework.svg)
 
 *Project framework, from the 10-industry return matrix to PCA-based risk interpretation and covariance-based portfolio evaluation.*
 
-![Rolling-window volatility for equal-weight and minimum-variance portfolios](figures_final/figure_15_rolling_risk_comparison.svg)
+![Trailing 12-month volatility curves and full-period sample standard deviations for the equal-weight and rolling minimum-variance strategies](figures_final/figure_15_rolling_risk_comparison_corrected.svg)
 
-[PCA explained variance](figures_final/figure_3_pca_explained_variance.svg) · [In-sample risk comparison](figures_final/figure_5_risk_comparison.svg) · [Out-of-sample risk comparison](figures_final/figure_8_oos_risk_comparison.svg) · [Efficient frontier](figures_final/figure_17_efficient_frontier.svg)
+*Minimum-variance weights use the preceding 36 monthly returns at each rebalance. The curves show trailing 12-month standard deviations of realized monthly returns. The horizontal lines report each strategy’s sample standard deviation across all 84 evaluation months.*
+
+[PCA explained variance](figures_final/figure_3_pca_explained_variance.svg) · [In-sample risk comparison](figures_final/figure_5_risk_comparison.svg) · [Out-of-sample risk comparison, Jan 2024–Dec 2025](figures_final/figure_8_oos_risk_comparison_dated.svg) · [Efficient frontier](figures_final/figure_17_efficient_frontier.svg)
 
 ## Reproduce the core results
 

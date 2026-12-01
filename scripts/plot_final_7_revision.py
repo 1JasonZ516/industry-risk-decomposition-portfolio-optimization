@@ -418,7 +418,7 @@ def plot_oos_risk(metrics, *, output_dir=None):
         bbox={"boxstyle": "round,pad=0.32", "fc": "#EEF7F4", "ec": "none"},
     )
 
-    ax.set_title("Out-of-sample risk reduction", loc="left", pad=8)
+    ax.set_title("Out-of-sample risk reduction\nJan 2024–Dec 2025", loc="left", pad=8)
     ax.set_ylabel("Monthly volatility")
     ax.set_xticks(x)
     ax.set_xticklabels(["Benchmark", "Optimized"])
@@ -428,15 +428,15 @@ def plot_oos_risk(metrics, *, output_dir=None):
     add_grid(ax, "y")
     for spine in ["right", "top"]:
         ax.spines[spine].set_visible(False)
-    save_figure(fig, "figure_8_oos_risk_comparison", output_dir)
+    save_figure(fig, "figure_8_oos_risk_comparison_dated", output_dir)
 
 
 def plot_rolling_risk(metrics, *, output_dir=None):
     equal = metrics["rolling_equal"]
     optimized = metrics["rolling_minvar"]
-    avg_equal = equal.std(ddof=1)
-    avg_optimized = optimized.std(ddof=1)
-    reduction = (avg_equal - avg_optimized) / avg_equal
+    full_period_sd_equal = equal.std(ddof=1)
+    full_period_sd_optimized = optimized.std(ddof=1)
+    reduction = (full_period_sd_equal - full_period_sd_optimized) / full_period_sd_equal
 
     window = 12
     equal_vol = equal.rolling(window).std()
@@ -446,17 +446,17 @@ def plot_rolling_risk(metrics, *, output_dir=None):
     ax.plot(equal_vol.index, equal_vol, color=BASELINE, linewidth=1.65, label="Equal weight")
     ax.plot(optimized_vol.index, optimized_vol, color=TEAL, linewidth=1.9,
             label="Rolling min variance")
-    ax.axhline(avg_equal, color=BASELINE, linewidth=0.9, linestyle=(0, (4, 3)), alpha=0.75)
-    ax.axhline(avg_optimized, color=TEAL, linewidth=0.9, linestyle=(0, (4, 3)), alpha=0.75)
+    ax.axhline(full_period_sd_equal, color=BASELINE, linewidth=0.9, linestyle=(0, (4, 3)), alpha=0.75)
+    ax.axhline(full_period_sd_optimized, color=TEAL, linewidth=0.9, linestyle=(0, (4, 3)), alpha=0.75)
 
     x_label = equal_vol.dropna().index[-1] - pd.DateOffset(months=2)
-    avg_box = {"boxstyle": "round,pad=0.18", "fc": "white", "ec": "none", "alpha": 0.9}
-    ax.text(x_label, avg_equal + 0.0010, f"avg {avg_equal:.2%}",
-            ha="right", va="bottom", fontsize=8.0, color=BASELINE, bbox=avg_box)
-    ax.text(x_label, avg_optimized + 0.0010, f"avg {avg_optimized:.2%}",
-            ha="right", va="bottom", fontsize=8.0, color=TEAL_DARK, bbox=avg_box)
+    reference_box = {"boxstyle": "round,pad=0.18", "fc": "white", "ec": "none", "alpha": 0.9}
+    ax.text(x_label, full_period_sd_equal + 0.0010, f"Full-period SD {full_period_sd_equal:.2%}",
+            ha="right", va="bottom", fontsize=8.0, color=BASELINE, bbox=reference_box)
+    ax.text(x_label, full_period_sd_optimized + 0.0010, f"Full-period SD {full_period_sd_optimized:.2%}",
+            ha="right", va="bottom", fontsize=8.0, color=TEAL_DARK, bbox=reference_box)
     ax.text(
-        0.58, 0.83, f"Average volatility reduction: {reduction:.2%}",
+        0.53, 0.83, f"Full-period volatility reduction: {reduction:.2%}",
         transform=ax.transAxes, ha="left", va="center",
         fontsize=9.8, color=TEAL_DARK, weight="semibold",
         bbox={"boxstyle": "round,pad=0.32", "fc": "#EEF7F4", "ec": "none", "alpha": 0.96},
@@ -471,7 +471,7 @@ def plot_rolling_risk(metrics, *, output_dir=None):
     add_grid(ax, "y")
     ax.legend(loc="upper right", ncol=2, handlelength=2.2,
               bbox_to_anchor=(1.0, 1.02), borderaxespad=0.0)
-    save_figure(fig, "figure_15_rolling_risk_comparison", output_dir)
+    save_figure(fig, "figure_15_rolling_risk_comparison_corrected", output_dir)
 
 
 def plot_efficient_frontier(returns, rf):

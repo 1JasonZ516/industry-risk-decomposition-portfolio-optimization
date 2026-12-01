@@ -10,7 +10,7 @@ python scripts/reproduce.py --figures
 
 The default run uses `data/industry_10_2016_2025_clean.csv` and writes `outputs/reproduction/summary.json`. With `--figures` it also regenerates figures 3, 5, 8, and 15 in the run directory. The command checks eleven values at the paper's displayed precision and verifies the full, held-out, and rolling sample counts. Use `--output-dir` for subsequent runs. The destination must be new and separate from the tracked research and source directories.
 
-The rolling strategy uses a trailing 36-month estimation window. The archived plot displays 12-month rolling standard deviations. The two reported volatility levels are sample standard deviations of the complete realized return series on the rolling evaluation period.
+The rolling strategy uses a trailing 36-month estimation window. The archived plot displays 12-month rolling standard deviations. The two reported volatility levels are sample standard deviations of the complete 84-month realized return series. The corrected Figure 15 labels identify these as full-period statistics. The original course figure and computed results are preserved.
 
 ## Other figures and factor inputs
 
